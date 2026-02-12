@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+
+{% block title %}About SQL Query Generator{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <!-- Hero Section -->
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold mb-3">
+                    About <span class="text-gradient">SQLGen</span>
+                </h1>
+                <p class="lead text-muted">
+                    The AI-powered SQL query generator that makes database querying accessible to everyone.
+                </p>
+            </div>
+
+            <!-- Mission Statement -->
+            <div class="card mb-4">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-3 text-center">
+                            <div class="display-1 text-primary">
+                                <i class="bi bi-bullseye"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-9">
+                            <h3 class="mb-3">Our Mission</h3>
+                            <p class="mb-0">
+                                To democratize database access by allowing anyone to query data using natural language,
+                                eliminating the SQL learning curve while maintaining the power and flexibility of
+                                traditional database querying.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How It Works -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4 class="mb-0"><i class="bi bi-gear"></i> How It Works</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="text-center">
+                                <div class="feature-icon mb-3">
+                                    <i class="bi bi-chat-left-text"></i>
+                                </div>
+                                <h5>Natural Language Input</h5>
+                                <p class="text-muted small">
+                                    Simply type your question in plain English like you're talking to a colleague.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="text-center">
+                                <div class="feature-icon mb-3">
+                                    <i class="bi bi-robot"></i>
+                                </div>
+                                <h5>AI Processing</h5>
+                                <p class="text-muted small">
+                                    Our AI analyzes your request and converts it into optimized SQL queries.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="text-center">
+                                <div class="feature-icon mb-3">
+                                    <i class="bi bi-database"></i>
+                                </div>
+                                <h5>Query Execution</h5>
+                                <p class="text-muted small">
+                                    Execute the generated SQL and see results instantly with our sample database.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4 class="mb-0"><i class="bi bi-star"></i> Key Features</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-3">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    <strong>Natural Language to SQL</strong>
+                                    <p class="text-muted small mb-0">Convert plain English questions to SQL queries</p>
+                                </li>
+                                <li class="mb-3">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    <strong>Multiple Database Support</strong>
+                                    <p class="text-muted small mb-0">MySQL, PostgreSQL, SQLite, SQL Server compatible</p>
+                                </li>
+                                <li class="mb-3">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    <strong>Conversation History</strong>
+                                    <p class="text-muted small mb-0">Save and revisit all your previous queries</p>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-3">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    <strong>Query Validation</strong>
+                                    <p class="text-muted small mb-0">Syntax checking and optimization suggestions</p>
+                                </li>
+                                <li class="mb-3">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    <strong>Sample Database</strong>
+                                    <p class="text-muted small mb-0">Test queries without risking production data</p>
+                                </li>
+                                <li class="mb-3">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    <strong>Team Collaboration</strong>
+                                    <p class="text-muted small mb-0">Share queries and collaborate with team members</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technology Stack -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4 class="mb-0"><i class="bi bi-code-slash"></i> Technology Stack</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="mb-3">Backend</h6>
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span class="badge bg-primary sql-text">Flask</span>
+                                <span class="badge bg-success sql-text">Python</span>
+                                <span class="badge bg-warning sql-text">SQLAlchemy</span>
+                                <span class="badge bg-info sql-text">SQLite</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="mb-3">Frontend</h6>
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span class="badge bg-primary sql-text">Bootstrap 5</span>
+                                <span class="badge bg-success sql-text">JavaScript</span>
+                                <span class="badge bg-warning sql-text">HTML5</span>
+                                <span class="badge bg-info sql-text">CSS3</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="mb-3">AI/NLP</h6>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="badge bg-primary sql-text">NLTK</span>
+                                <span class="badge bg-success sql-text">Pattern Matching</span>
+                                <span class="badge bg-warning sql-text">SQL Parser</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="mb-3">Security</h6>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="badge bg-primary sql-text">BCrypt</span>
+                                <span class="badge bg-success sql-text">JWT</span>
+                                <span class="badge bg-warning sql-text">CSRF</span>
+                                <span class="badge bg-info sql-text">HTTPS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="card border-primary">
+                <div class="card-body p-4 text-center">
+                    <h3 class="mb-3">Ready to Get Started?</h3>
+                    <p class="text-muted mb-4">
+                        Join thousands of users who are already generating SQL queries with natural language.
+                    </p>
+                    <div class="d-flex justify-content-center gap-3">
+                        {% if current_user.is_authenticated %}
+                        <a href="{{ url_for('chat') }}" class="btn btn-primary btn-lg">
+                            <i class="bi bi-rocket-takeoff"></i> Start Querying
+                        </a>
+                        {% else %}
+                        <a href="{{ url_for('signup') }}" class="btn btn-primary btn-lg">
+                            <i class="bi bi-person-plus"></i> Sign Up Free
+                        </a>
+                        <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg">
+                            <i class="bi bi-box-arrow-in-right"></i> Login
+                        </a>
+                        {% endif %}
+                    </div>
+                    <p class="mt-3 text-muted small">
+                        <i class="bi bi-shield-check"></i> Secure & Private • <i class="bi bi-lightning"></i> Fast & Reliable
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="text-center mt-5">
+                <p class="text-muted">
+                    Have questions or feedback? 
+                    <a href="mailto:contact@sqlgen.com" class="text-decoration-none">Contact our team</a>
+                </p>
+                <div class="d-flex justify-content-center gap-3">
+                    <small class="text-muted">
+                        <i class="bi bi-c-circle"></i> 2024 SQLGen. All rights reserved.
+                    </small>
+                    <small class="text-muted">•</small>
+                    <small class="text-muted">
+                        <a href="#" class="text-muted text-decoration-none">Privacy Policy</a>
+                    </small>
+                    <small class="text-muted">•</small>
+                    <small class="text-muted">
+                        <a href="#" class="text-muted text-decoration-none">Terms of Service</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

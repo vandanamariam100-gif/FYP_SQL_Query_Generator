@@ -1,0 +1,4 @@
+[2026-02-07 20:12:54] | STATUS: SUCCESS | INPUT: 'xit' | SQL: 'SELECT Brexit FROM table WHERE Status = XI' | NOTE: Safe Select Query
+[2026-02-07 20:13:34] | STATUS: BLOCKED | INPUT: 'Drop table employees' | SQL: 'SELECT Drop employee FROM table' | NOTE: Forbidden keyword 'DROP' detected!
+[2026-02-07 20:34:27] | STATUS: LEARNING_FAIL | INPUT: 'Drop table employees' | SQL: 'N/A (User Rejected All)' | NOTE: User rejected all options (Need Model Retraining)
+[2026-02-07 20:35:28] | STATUS: APPROVED | INPUT: 'Update salary of Ali to 50000' | SQL: 'SELECT Update salary FROM table WHERE Salary = Ali 50000' | NOTE: Admin granted permission

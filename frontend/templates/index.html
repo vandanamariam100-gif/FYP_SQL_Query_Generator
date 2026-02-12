@@ -1,0 +1,361 @@
+{% extends "base.html" %}
+
+{% block title %}AI-Powered SQL Query Generator{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 animate-slide-left">
+                <h1 class="hero-title">
+                    Convert Natural Language
+                    <span class="text-gradient">to SQL Instantly</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Just type what you want in plain English and get optimized SQL queries.
+                    Perfect for developers, analysts, and database administrators.
+                </p>
+                <div class="d-flex gap-3 mt-4">
+                    {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('chat') }}" class="btn btn-primary btn-lg btn-icon">
+                        <i class="bi bi-rocket-takeoff"></i> Start Querying
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('signup') }}" class="btn btn-primary btn-lg btn-icon">
+                        <i class="bi bi-rocket-takeoff"></i> Get Started Free
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg btn-icon">
+                        <i class="bi bi-box-arrow-in-right"></i> Login
+                    </a>
+                    {% endif %}
+                </div>
+                <div class="mt-4">
+                    <small class="text-muted">
+                        <i class="bi bi-shield-check text-success"></i> No credit card required • Free forever plan
+                    </small>
+                </div>
+            </div>
+            <div class="col-lg-6 animate-slide-right">
+                <div class="card glow mt-5 mt-lg-0">
+                    <div class="card-body">
+                        <div class="chat-messages" style="height: 300px;">
+                            <div class="message assistant">
+                                <div class="message-bubble">
+                                    <strong><i class="bi bi-robot text-primary"></i> SQL Generator</strong>
+                                    <p class="mb-2">Ask me anything in plain English!</p>
+                                    <div class="sql-display">
+                                        <span class="sql-keyword">SELECT</span> * 
+                                        <span class="sql-keyword">FROM</span> users 
+                                        <span class="sql-keyword">WHERE</span> country = 'USA';
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="message user">
+                                <div class="message-bubble">
+                                    Show me all users from USA
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-input-area mt-3">
+                            <div class="chat-input">
+                                <textarea placeholder="Try: 'Find customers who made purchases last month'..." rows="1"></textarea>
+                                <button class="send-button">
+                                    <i class="bi bi-magic"></i> Generate
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold mb-3">
+                Why Choose <span class="text-gradient">SQLGen</span>?
+            </h2>
+            <p class="text-muted lead">Powerful features for all your SQL needs</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card animate-fade-in" style="animation-delay: 0.1s;">
+                    <div class="feature-icon">
+                        <i class="bi bi-chat-left-text"></i>
+                    </div>
+                    <h4>Natural Language Processing</h4>
+                    <p class="text-muted">
+                        Convert plain English to complex SQL queries using advanced AI.
+                        No SQL knowledge required.
+                    </p>
+                    <div class="mt-3">
+                        <span class="badge bg-primary">AI-Powered</span>
+                        <span class="badge bg-success">Simple</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card animate-fade-in" style="animation-delay: 0.2s;">
+                    <div class="feature-icon">
+                        <i class="bi bi-database"></i>
+                    </div>
+                    <h4>Multiple Database Support</h4>
+                    <p class="text-muted">
+                        Works with MySQL, PostgreSQL, SQLite, SQL Server, and more.
+                        One tool for all your databases.
+                    </p>
+                    <div class="mt-3">
+                        <span class="badge bg-primary">MySQL</span>
+                        <span class="badge bg-success">PostgreSQL</span>
+                        <span class="badge bg-warning">SQLite</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card animate-fade-in" style="animation-delay: 0.3s;">
+                    <div class="feature-icon">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+                    <h4>Conversation History</h4>
+                    <p class="text-muted">
+                        Save and revisit all your queries. Organize by project,
+                        date, or complexity. Never lose a query again.
+                    </p>
+                    <div class="mt-3">
+                        <span class="badge bg-primary">Save Queries</span>
+                        <span class="badge bg-success">Search History</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card animate-fade-in" style="animation-delay: 0.4s;">
+                    <div class="feature-icon">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <h4>Query Validation</h4>
+                    <p class="text-muted">
+                        Automatically validate SQL syntax and suggest optimizations.
+                        Prevent errors before execution.
+                    </p>
+                    <div class="mt-3">
+                        <span class="badge bg-primary">Syntax Check</span>
+                        <span class="badge bg-success">Optimization</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card animate-fade-in" style="animation-delay: 0.5s;">
+                    <div class="feature-icon">
+                        <i class="bi bi-lightning"></i>
+                    </div>
+                    <h4>Fast Execution</h4>
+                    <p class="text-muted">
+                        Get results in milliseconds. Test queries with sample data
+                        before running on production databases.
+                    </p>
+                    <div class="mt-3">
+                        <span class="badge bg-primary">Fast</span>
+                        <span class="badge bg-success">Sample Data</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card animate-fade-in" style="animation-delay: 0.6s;">
+                    <div class="feature-icon">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <h4>Team Collaboration</h4>
+                    <p class="text-muted">
+                        Share queries with team members. Comment, discuss,
+                        and improve SQL together in real-time.
+                    </p>
+                    <div class="mt-3">
+                        <span class="badge bg-primary">Share</span>
+                        <span class="badge bg-success">Collaborate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="py-5 bg-dark">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold mb-3">
+                How It <span class="text-gradient">Works</span>
+            </h2>
+            <p class="text-muted lead">Three simple steps to get SQL queries</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card text-center h-100 border-primary">
+                    <div class="card-body p-4">
+                        <div class="display-1 text-primary mb-3">1</div>
+                        <h4>Ask in English</h4>
+                        <p class="text-muted">
+                            Type your question in plain English like you're talking to a colleague.
+                        </p>
+                        <div class="sql-display mt-3">
+                            "Show me customers from USA who bought last month"
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card text-center h-100 border-success">
+                    <div class="card-body p-4">
+                        <div class="display-1 text-success mb-3">2</div>
+                        <h4>Get SQL</h4>
+                        <p class="text-muted">
+                            Our AI converts your request into optimized SQL queries instantly.
+                        </p>
+                        <div class="sql-display mt-3">
+                            <span class="sql-keyword">SELECT</span> * 
+                            <span class="sql-keyword">FROM</span> customers 
+                            <span class="sql-keyword">WHERE</span> country = 'USA' 
+                            <span class="sql-keyword">AND</span> purchase_date >= '2024-01-01';
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card text-center h-100 border-warning">
+                    <div class="card-body p-4">
+                        <div class="display-1 text-warning mb-3">3</div>
+                        <h4>Execute & Save</h4>
+                        <p class="text-muted">
+                            Run queries, see results, and save them for future reference.
+                        </p>
+                        <div class="result-table mt-3">
+                            <table class="table table-dark mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Country</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>John Doe</td>
+                                        <td>USA</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Jane Smith</td>
+                                        <td>USA</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="card border-primary bg-dark">
+            <div class="card-body p-5 text-center">
+                <h2 class="display-6 fw-bold mb-3">
+                    Ready to Transform Your SQL Workflow?
+                </h2>
+                <p class="lead mb-4 text-muted">
+                    Join thousands of developers who use SQLGen daily to save time and write better queries.
+                </p>
+                <div class="d-flex justify-content-center gap-3">
+                    {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('chat') }}" class="btn btn-primary btn-lg btn-icon">
+                        <i class="bi bi-chat-left-text"></i> Go to Chat
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('signup') }}" class="btn btn-primary btn-lg btn-icon">
+                        <i class="bi bi-person-plus"></i> Start Free Trial
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg btn-icon">
+                        <i class="bi bi-box-arrow-in-right"></i> Login
+                    </a>
+                    {% endif %}
+                </div>
+                <p class="mt-3 text-muted small">
+                    <i class="bi bi-lightning"></i> No installation required • Free forever plan available
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Examples -->
+<section class="py-5 bg-dark">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h3 class="fw-bold mb-3">
+                Try These <span class="text-gradient">Examples</span>
+            </h3>
+            <p class="text-muted">Click any example to try it in the chat</p>
+        </div>
+        
+        <div class="row g-3">
+            <div class="col-md-3">
+                <button class="btn btn-outline-primary w-100 text-start example-btn" data-example="Show all products with price greater than 100">
+                    <i class="bi bi-cart"></i> Expensive Products
+                </button>
+            </div>
+            <div class="col-md-3">
+                <button class="btn btn-outline-success w-100 text-start example-btn" data-example="Count number of active users">
+                    <i class="bi bi-people"></i> Active Users
+                </button>
+            </div>
+            <div class="col-md-3">
+                <button class="btn btn-outline-warning w-100 text-start example-btn" data-example="Find orders from last week with status shipped">
+                    <i class="bi bi-box"></i> Recent Orders
+                </button>
+            </div>
+            <div class="col-md-3">
+                <button class="btn btn-outline-info w-100 text-start example-btn" data-example="Calculate average salary by department">
+                    <i class="bi bi-calculator"></i> Avg Salary
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Demo functionality for landing page
+document.addEventListener('DOMContentLoaded', function() {
+    const demoTextarea = document.querySelector('.chat-input textarea');
+    const demoButton = document.querySelector('.send-button');
+    
+    if (demoTextarea && demoButton) {
+        demoButton.addEventListener('click', function() {
+            const text = demoTextarea.value.trim();
+            if (!text) {
+                demoTextarea.value = "Find customers who made purchases last month";
+            }
+            window.location.href = "{{ url_for('signup') if not current_user.is_authenticated else url_for('chat') }}";
+        });
+    }
+});
+</script>
+{% endblock %}
